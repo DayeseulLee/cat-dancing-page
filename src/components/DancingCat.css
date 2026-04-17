@@ -1,0 +1,72 @@
+@import '../styles/animations.css';
+
+.cat-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 280px;
+  width: 260px;
+}
+
+.cat-image {
+  width: 180px;
+  height: auto;
+  will-change: transform;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+}
+
+.dance-bounce { animation: bounce 2s ease-in-out infinite; }
+.dance-spin   { animation: spin   2s linear infinite; }
+.dance-shake  { animation: shake  2s ease-in-out infinite; }
+.dance-wave   { animation: wave   2s ease-in-out infinite; }
+
+.shadow {
+  position: absolute;
+  bottom: 0;
+  width: 120px;
+  height: 18px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: shadowPulse 2s ease-in-out infinite;
+  transition: opacity 0.3s;
+}
+
+.music-notes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  font-size: 1.6rem;
+  color: #FFD700;
+  text-shadow: 0 0 8px rgba(255,215,0,0.8);
+  animation-duration: 1.8s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-out;
+}
+
+.note-1 { top: 30%; left: 5%;  animation-name: noteFloat1; animation-delay: 0s; }
+.note-2 { top: 20%; right: 5%; animation-name: noteFloat2; animation-delay: 0.5s; }
+.note-3 { top: 50%; left: 0%;  animation-name: noteFloat3; animation-delay: 1s; }
+.note-4 { top: 40%; right: 0%; animation-name: noteFloat4; animation-delay: 1.4s; }
+
+.paused-badge {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  animation: badgePulse 1.4s ease-in-out infinite;
+}
